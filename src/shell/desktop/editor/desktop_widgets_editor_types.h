@@ -13,6 +13,7 @@ struct DesktopWidgetsEditorProfile {
   std::string_view widgetIdPrefix;
   std::string_view titleKey;
   bool showLockscreenLoginPreview = false;
+  bool supportsWallpaperMask = false;
 
   static DesktopWidgetsEditorProfile desktop();
   static DesktopWidgetsEditorProfile lockscreen();
