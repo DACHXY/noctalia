@@ -13,7 +13,7 @@
 #include "config/schema/ranges.h"
 #include "config/widget_config.h"
 #include "config/widget_placement_toml.h"
-#include "core/build_info.h"
+#include "app/build_info.h"
 #include "core/deferred_call.h"
 #include "core/log.h"
 #include "core/scoped_timer.h"

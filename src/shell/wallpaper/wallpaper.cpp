@@ -3,7 +3,7 @@
 #include "compositors/compositor_detect.h"
 #include "config/config_service.h"
 #include "config/desktop_widget_set.h"
-#include "core/files/directory_scanner.h"
+#include "system/directory_scanner.h"
 #include "core/log.h"
 #include "core/random.h"
 #include "cursor-shape-v1-client-protocol.h"

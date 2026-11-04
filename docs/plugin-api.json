@@ -340,5 +340,11 @@
     "noctaliaVersion": null,
     "feature": "output-pixel-size",
     "introduced": "`pixelWidth`, `pixelHeight`, and `scaleFactor` fields on `noctalia.outputs()` tables: the output's displayed size in pixels and its effective, possibly fractional, scale."
+  },
+  {
+    "level": 60,
+    "noctaliaVersion": null,
+    "feature": "active-widget-set",
+    "introduced": "`noctalia.activeWidgetSet(connector)` returns the active desktop widget set (`{ id, name }`) of an output, or `nil` when none is active."
   }
 ]
