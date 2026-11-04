@@ -39,7 +39,9 @@ public:
   void setExitRequestedCallback(std::function<void()> callback);
 
   void open(const DesktopWidgetsEditorSnapshot& snapshot);
-  const DesktopWidgetsEditorSnapshot& snapshot() const noexcept { return m_snapshot; }
+  [[nodiscard]] const DesktopWidgetsEditorSnapshot& snapshot() const noexcept { return m_snapshot; }
+  // Swaps in a snapshot the controller rebuilt (applying a set) without leaving edit mode.
+  void replaceSnapshot(const DesktopWidgetsEditorSnapshot& snapshot);
   [[nodiscard]] DesktopWidgetsEditorSnapshot close();
   bool isOpen() const noexcept;
 
