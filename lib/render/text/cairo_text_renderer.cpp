@@ -61,6 +61,21 @@ namespace {
 
   inline std::uint32_t scaleKey(float value) { return std::bit_cast<std::uint32_t>(std::max(0.0F, value)); }
 
+  bool isAxisAligned(const Mat3& transform) {
+    // Tilt makes the transform projective; snapping its translation (or the rotated corner
+    // geometry) would no longer line up with the perspective divide done by the shaders.
+    return transform.isAffine()
+        && std::abs(transform.m[1]) <= kAxisAlignedEpsilon
+        && std::abs(transform.m[3]) <= kAxisAlignedEpsilon;
+  }
+
+  float snapToBufferPixel(float value, float scale) {
+    const float safeScale = std::max(1.0F, scale);
+    return std::round(value * safeScale) / safeScale;
+  }
+
+  void hashCombine(std::size_t& seed, std::size_t v) { seed ^= v + 0x9E3779B97F4A7C15ULL + (seed << 12) + (seed >> 4); }
+
   // Fixed salt seeded into the text cache key hash. Most keys share identical
   // text/family and differ only in the small integral fields (size, scale,
   // maxLines), whose std::hash is near-identity and clusters adjacent buckets;

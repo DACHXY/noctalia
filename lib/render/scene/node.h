@@ -84,6 +84,8 @@ public:
   float width() const noexcept { return m_width; }
   float height() const noexcept { return m_height; }
   float rotation() const noexcept { return m_rotation; }
+  float tiltX() const noexcept { return m_tiltX; }
+  float tiltY() const noexcept { return m_tiltY; }
   float translateX() const noexcept { return m_translateX; }
   float translateY() const noexcept { return m_translateY; }
   float scale() const noexcept { return m_scaleX; }
@@ -114,6 +116,7 @@ public:
   virtual void setSize(float width, float height);
   void setFrameSize(float width, float height);
   void setRotation(float radians);
+  void setTilt(float tiltX, float tiltY);
   void setScale(float scale);
   void setScale(float scaleX, float scaleY);
   void setTransformOrigin(float x, float y);
@@ -195,6 +198,8 @@ private:
   float m_width = 0.0F;
   float m_height = 0.0F;
   float m_rotation = 0.0F;
+  float m_tiltX = 0.0F;
+  float m_tiltY = 0.0F;
   float m_scaleX = 1.0F;
   float m_scaleY = 1.0F;
   float m_translateX = 0.0F;

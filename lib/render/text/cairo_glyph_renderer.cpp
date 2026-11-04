@@ -27,6 +27,21 @@ namespace {
     return static_cast<std::uint16_t>(std::max(0.0F, v) * static_cast<float>(kScaleQuant) + 0.5F);
   }
 
+  bool isAxisAligned(const Mat3& transform) {
+    // Tilt makes the transform projective; snapping its translation (or the rotated corner
+    // geometry) would no longer line up with the perspective divide done by the shaders.
+    return transform.isAffine()
+        && std::abs(transform.m[1]) <= kAxisAlignedEpsilon
+        && std::abs(transform.m[3]) <= kAxisAlignedEpsilon;
+  }
+
+  float snapToBufferPixel(float value, float scale) {
+    const float safeScale = std::max(1.0F, scale);
+    return std::round(value * safeScale) / safeScale;
+  }
+
+  void hashCombine(std::size_t& seed, std::size_t v) { seed ^= v + 0x9E3779B97F4A7C15ULL + (seed << 12) + (seed >> 4); }
+
   // Fixed salt mixed into the glyph cache key hash. std::hash<integral> is the
   // identity map on most libstdc++/libc++ builds, which clusters sequential
   // codepoints into adjacent buckets and degrades the open-addressing probe

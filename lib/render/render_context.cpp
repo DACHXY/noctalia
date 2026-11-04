@@ -64,6 +64,7 @@ namespace {
     return Mat3::translation(node->x() + node->translateX(), node->y() + node->translateY())
         * Mat3::translation(cx, cy)
         * Mat3::rotation(node->rotation())
+        * Mat3::tiltProjection(node->tiltX(), node->tiltY(), tiltPerspectiveDistance(node->width(), node->height()))
         * Mat3::scale(node->scaleX(), node->scaleY())
         * Mat3::translation(-cx, -cy);
   }
